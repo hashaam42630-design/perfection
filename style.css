@@ -1,0 +1,150 @@
+/* --- Global Settings --- */
+:root {
+    --primary-color: #8490ff;
+    --light-gray: #f9f9ff;
+    --dark-text: #222222;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #777777;
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+.bg-light-gray { background-color: var(--light-gray); }
+.bg-black { background-color: #000000 !important; }
+.py-100 { padding: 100px 0; }
+
+/* --- Navbar --- */
+.custom-nav {
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding: 15px 0;
+}
+
+.navbar-brand span { color: var(--primary-color); }
+.nav-link {
+    color: var(--dark-text) !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 20px;
+}
+
+.nav-link:hover { color: var(--primary-color) !important; }
+
+/* --- Hero & About Image Containers --- */
+.image-container {
+    background: #eee;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.hero-img-box { width: 100%; height: 650px; margin-left: auto; }
+.about-img-box { width: 100%; height: 550px; }
+
+.main-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* --- Project/Portfolio Images --- */
+.project-wrapper {
+    height: 350px;
+    background: #e9ecef;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    transition: transform 0.5s ease;
+}
+
+.project-wrapper:hover .project-img {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(132, 144, 255, 0.85); /* Primary color overlay */
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-wrapper:hover .project-overlay {
+    opacity: 1;
+}
+
+.placeholder-label {
+    color: #adb5bd;
+    font-weight: bold;
+    z-index: 1;
+}
+
+/* --- Buttons & Services --- */
+.btn-primary-custom {
+    background: linear-gradient(90deg, #8490ff 0%, #62b0fd 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.service-card {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.service-card:hover {
+    background: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+.service-card i { font-size: 40px; color: var(--primary-color); }
+.service-card:hover i, .service-card:hover h4, .service-card:hover p { color: #fff !important; }
+
+/* --- Mobile Menu --- */
+#nav-check { display: none; }
+.nav-toggler { display: none; cursor: pointer; color: var(--dark-text); font-size: 24px; }
+
+@media (max-width: 991px) {
+    .nav-toggler { display: block; }
+    .nav-menu {
+        display: none;
+        width: 100%;
+        background: #fff;
+    }
+    #nav-check:checked ~ .nav-menu { display: block; }
+    .navbar-nav { text-align: center; padding: 20px 0; }
+    .hero-img-box, .about-img-box { height: 400px; margin-bottom: 30px; }
+    .project-wrapper { height: 300px; }
+}
